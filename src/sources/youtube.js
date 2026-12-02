@@ -5,6 +5,7 @@
 // Emite eventos normalizados (ver src/sources/index.js) con el evento "event".
 "use strict";
 
+const electron = require("electron");
 const { EventEmitter } = require("events");
 const {
   liveUrl, parseLivePage, allMessagesContinuation, nextContinuation, actionsToEvents,
@@ -15,8 +16,20 @@ const OFFLINE_RECHECK_MS = 60000; // sin directo: volver a mirar cada minuto
 const ERROR_RETRY_MS = 30000;
 const CHAT_URL = "https://www.youtube.com/youtubei/v1/live_chat/get_live_chat?prettyPrint=false";
 
+const doFetch = electron && electron.net && electron.net.fetch
+  ? electron.net.fetch.bind(electron.net)
+  : fetch;
+
+// async function getText(url) {
+//   const res = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS) });
+//   return { status: res.status, text: await res.text() };
+// }
+
 async function getText(url) {
-  const res = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS) });
+  const res = await doFetch(url, {
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+    credentials: "omit",
+  });
   return { status: res.status, text: await res.text() };
 }
 
