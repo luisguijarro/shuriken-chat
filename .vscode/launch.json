@@ -1,0 +1,28 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Principal (adjuntar)",
+      "type": "node",
+      "request": "attach",
+      "port": 5858,
+      "restart": true,
+      "timeout": 30000,
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "Renderer (adjuntar)",
+      "type": "chrome",
+      "request": "attach",
+      "port": 9222,
+      "webRoot": "${workspaceFolder}"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Principal + Renderer",
+      "configurations": ["Principal (adjuntar)", "Renderer (adjuntar)"],
+      "stopAll": true
+    }
+  ]
+}
