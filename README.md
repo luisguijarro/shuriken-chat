@@ -363,6 +363,14 @@ npm run build -- deb pacman     # solo los formatos indicados (appimage, deb, rp
 
 Para probar sin tocar tu configuración: `XDG_CONFIG_HOME=/tmp/prueba npm start`.
 
+### Ejecutar para debugin
+
+Lanzar la siguiente linea en la terminal y despues pulsar sobre el botón de Debug "Principal(adjuntar)".
+
+```bash
+SHURIKEN_DEBUG=1 XDG_CONFIG_HOME=/tmp/prueba npx electron --inspect=5858 --remote-debugging-port=9222 .
+```
+
 ## Cómo funciona
 
 ```text
